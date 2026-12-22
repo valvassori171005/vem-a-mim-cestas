@@ -8,6 +8,6 @@ Página de cestas de presente da Vem a Mim (Criciúma, SC). HTML, CSS e JavaScri
 - **Textos:** `index.html`.
 - **Opções do pedido** (para quem, motivo): listas no início de `script.js`.
 - **Cores e tipografia:** variáveis no topo de `style.css`, conforme o manual da marca.
-- **Imagem de compartilhamento:** quando houver domínio, troque `og:image` em `index.html` pelo endereço completo.
+- **Endereço:** o site é publicado pelo GitHub Pages em https://valvassori171005.github.io/vem-a-mim-cestas/ a cada envio para a `main`. Se mudar de domínio, atualize `og:image`, `og:url` e `canonical` em `index.html`.
 
 As fontes Caprasimo e DM Sans são distribuídas sob a SIL Open Font License.
