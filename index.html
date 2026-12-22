@@ -10,11 +10,12 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Vem a Mim: presente com afeto">
 <meta property="og:description" content="Cestas de presente montadas à mão em Criciúma e região.">
-<meta property="og:image" content="https://valvassori171005.github.io/vem-a-mim-cestas/img/compartilhar.jpg">
-<meta property="og:url" content="https://valvassori171005.github.io/vem-a-mim-cestas/">
-<link rel="canonical" href="https://valvassori171005.github.io/vem-a-mim-cestas/">
+<meta property="og:image" content="https://vemamimcestas.com.br/img/compartilhar.jpg">
+<meta property="og:url" content="https://vemamimcestas.com.br/">
+<link rel="canonical" href="https://vemamimcestas.com.br/">
 <link rel="icon" href="img/icone.png">
 <link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/cesta-recorte.webp" as="image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,13 +35,23 @@
 
 <main id="conteudo">
 <section class="abertura" id="topo">
-  <div class="texto">
-    <h1>Tem abraço que chega em forma de cesta.</h1>
+  <h1>Tem abraço que chega em forma de cesta.</h1>
+  <div class="chamada">
     <p>Cestas de presente montadas à mão em Criciúma. Você conta para quem é, a gente cuida do resto, do chocolate ao laço.</p>
     <a class="botao" href="#montar">Montar meu presente</a>
     <p class="nota">Leva um minuto e não tem compromisso.</p>
   </div>
-  <img class="foto" src="img/cesta-rosa.webp" width="1300" height="1124" fetchpriority="high" alt="Cesta com flor rosa, uvas e morangos, bombons, chocolate, bebida e biscoitos decorados, apoiada em uma mão">
+  <div class="cena">
+    <img class="ramo" src="img/oliva.svg" alt="">
+    <img class="ramo outro" src="img/oliva.svg" alt="">
+    <img class="produto" src="img/cesta-recorte.webp" width="1300" height="965" fetchpriority="high" alt="Cesta com flor rosa, uvas e morangos, bombons, chocolate, bebida e biscoitos decorados">
+  </div>
+  <svg class="selo" viewBox="0 0 200 200" role="img" aria-label="Montada à mão em Criciúma, Santa Catarina">
+    <circle cx="100" cy="100" r="98"/><circle class="fio" cx="100" cy="100" r="90"/><circle class="fio" cx="100" cy="100" r="58"/>
+    <path id="volta" d="M100 169a69 69 0 1 1 .1 0" fill="none"/>
+    <text><textPath href="#volta" textLength="425">MONTADA À MÃO • CRICIÚMA, SC • </textPath></text>
+    <image href="img/laco.svg" x="66" y="68" width="68" height="64"/>
+  </svg>
 </section>
 
 <section class="cestas" id="cestas">
