@@ -15,7 +15,6 @@
 <link rel="canonical" href="https://vemamimcestas.com.br/">
 <link rel="icon" href="img/icone.png">
 <link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/abertura.svg" as="image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,12 +34,15 @@
 
 <main id="conteudo">
 <section class="abertura" id="topo">
+  <picture>
+    <source media="(max-width:900px)" srcset="img/capa-celular.webp" width="1200" height="1056">
+    <img src="img/capa.webp" width="2000" height="1125" fetchpriority="high" alt="Caixa de presente com laço vermelho, flor rosa, uvas, morangos, chocolates, bebida e biscoitos decorados">
+  </picture>
   <div class="chamada">
     <h1>Tem abraço que chega em forma de cesta.</h1>
-    <p>Cestas de presente montadas à mão em Criciúma. Você conta para quem é, a gente cuida do resto, do chocolate ao laço.</p>
+    <p>Presentes montados à mão em Criciúma.</p>
     <a class="botao" href="#montar">Montar meu presente</a>
   </div>
-  <img class="arte" src="img/abertura.svg" width="690" height="680" fetchpriority="high" alt="Ilustração de uma cesta com flores, morangos, chocolate, biscoito de coração e um laço vermelho">
 </section>
 
 <section class="cestas" id="cestas">
