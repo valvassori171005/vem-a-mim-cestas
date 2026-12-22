@@ -74,6 +74,15 @@
     atualizar();
   }));
 
+  const topo = cfg.aviso;
+  if (topo?.texto && new Date() < new Date(`${topo.some}T00:00:00`)) {
+    const faixa = $("aviso-topo"), link = faixa.querySelector("a");
+    faixa.querySelector("span").textContent = topo.texto;
+    link.textContent = topo.link;
+    link.addEventListener("click", () => { marcar("motivo", topo.motivo); atualizar(); });
+    faixa.hidden = false;
+  }
+
   // Os vídeos tocam sem som só enquanto aparecem na tela, e o botão pausa.
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const visiveis = new IntersectionObserver(itens => itens.forEach(({ target: v, isIntersecting }) => {

@@ -30,6 +30,10 @@ a{color:inherit;text-underline-offset:.25em}
 .botao:hover{background:#7f2419}
 .botao.menor{min-height:44px;padding:8px 18px;font-size:.95rem;white-space:nowrap}
 
+.aviso{background:var(--oliva);color:var(--creme);text-align:center;padding:6px 16px}
+.aviso a{display:inline-block;padding:8px 6px;font-weight:700}
+.aviso[hidden]{display:none}
+
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:32px;padding:10px var(--lado);background:var(--creme);border-bottom:1px solid var(--pao)}
 .marca img{width:150px}
 nav{display:flex;gap:28px;margin-left:auto}
