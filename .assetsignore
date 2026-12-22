@@ -6,3 +6,7 @@
 node_modules
 README.md
 wrangler.jsonc
+.claude
+.impeccable
+PRODUCT.md
+DESIGN.md
