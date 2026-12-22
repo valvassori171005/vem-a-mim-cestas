@@ -23,13 +23,14 @@
 <p class="aviso" id="aviso-topo" hidden><span></span> <a href="#montar"></a></p>
 <header>
   <a href="#topo" class="marca"><img src="img/marca.svg" alt="Vem a Mim, presente com afeto" width="1927" height="490"></a>
-  <nav aria-label="Seções da página">
+  <button type="button" class="menu" aria-expanded="false" aria-controls="secoes">Menu</button>
+  <nav id="secoes" aria-label="Seções da página">
     <a href="#cestas">Cestas</a>
     <a href="#dentro">O que vai dentro</a>
     <a href="#empresas">Empresas</a>
     <a href="#duvidas">Dúvidas</a>
   </nav>
-  <a class="botao menor" href="#montar">Montar presente</a>
+  <a class="botao menor" href="#montar" aria-label="Montar presente">Montar<span>&nbsp;presente</span></a>
 </header>
 
 <main id="conteudo">
@@ -60,7 +61,7 @@
       <p>Flor no vasinho, uvas e morangos, bombons, chocolate, biscoitos decorados e uma bebida rosa para combinar.</p>
       <a href="#montar" data-modelo="rosa">Quero uma parecida</a>
     </li>
-    <li>
+    <li data-natal>
       <div class="video">
         <video src="video/natal.mp4" poster="img/natal-capa.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="Vídeo da cesta de Natal, com caneca, chocolates, biscoito e flor vermelha"></video>
         <button type="button">Ver vídeo</button>
@@ -88,17 +89,17 @@
 </section>
 
 <section class="dentro" id="dentro">
-  <img class="foto" src="img/cesta-natal.webp" width="1100" height="1192" loading="lazy" alt="Cesta de Natal com caneca, biscoito de Papai Noel, chocolates, cartão e flor vermelha">
+  <img class="foto" src="img/detalhe.webp" width="870" height="910" loading="lazy" alt="Detalhe de uma cesta com flor rosa, uvas, morangos, bombons e biscoitos decorados">
   <div class="texto">
     <h2>Nada entra só para encher a cesta.</h2>
     <p>A gente combina o que a pessoa gosta de comer, beber e guardar. Estes itens já passaram pelas nossas cestas.</p>
     <dl>
       <div><dt>Biscoitos decorados</dt><dd>Com cobertura colorida, em pacotinho amarrado com fita.</dd></div>
-      <div><dt>Chocolates e bombons</dt><dd>Das marcas que todo mundo já conhece e adora.</dd></div>
+      <div><dt>Chocolates e bombons</dt><dd>Das marcas que todo mundo já conhece e&nbsp;adora.</dd></div>
       <div><dt>Flor no vasinho</dt><dd>Continua na casa da pessoa depois que o doce acaba.</dd></div>
       <div><dt>Bebidas</dt><dd>Do espumante à cerveja, conforme o gosto de quem recebe.</dd></div>
-      <div><dt>Frutas</dt><dd>Uvas e morangos, para dar cor e frescor.</dd></div>
-      <div><dt>Algo para guardar</dt><dd>Como a caneca, que vai lembrar você a cada café.</dd></div>
+      <div><dt>Frutas</dt><dd>Uvas e morangos, para dar cor e&nbsp;frescor.</dd></div>
+      <div><dt>Algo para guardar</dt><dd>Como a caneca, que vai lembrar você a&nbsp;cada&nbsp;café.</dd></div>
     </dl>
   </div>
 </section>
@@ -126,21 +127,24 @@
       <legend>O motivo</legend>
       <div class="opcoes" id="motivo"></div>
     </fieldset>
-    <fieldset>
-      <legend>Alguma cesta chamou a sua atenção?</legend>
-      <div class="opcoes" id="modelo"></div>
-    </fieldset>
     <div class="dupla">
       <label for="data">Para quando
-        <input id="data" type="text" autocomplete="off" maxlength="60" placeholder="Ex.: sábado, dia 10">
+        <input id="data" type="date">
       </label>
-      <label for="valor">Quanto quer investir
-        <input id="valor" type="text" autocomplete="off" maxlength="60" placeholder="Ex.: até R$ 200">
+      <label for="valor">Até quanto quer investir (R$)
+        <input id="valor" type="text" autocomplete="off" inputmode="numeric" maxlength="40" placeholder="Ex.: 200">
       </label>
     </div>
-    <label for="gosto">Conte um pouco sobre a pessoa
+    <details class="mais" id="mais">
+      <summary>Contar mais detalhes</summary>
+      <fieldset>
+        <legend>Alguma cesta chamou a sua atenção?</legend>
+        <div class="opcoes" id="modelo"></div>
+      </fieldset>
+      <label for="gosto">Conte um pouco sobre a pessoa
       <textarea id="gosto" rows="2" maxlength="300" placeholder="Ex.: adora café da tarde e não come nada com nozes"></textarea>
-    </label>
+      </label>
+    </details>
   </form>
 
   <aside class="bilhete" aria-labelledby="bilhete-titulo">
@@ -173,12 +177,9 @@
 </section>
 
 <section class="fecho">
-  <img src="img/cesta.webp" width="525" height="380" loading="lazy" alt="Ilustração da marca Vem a Mim: uma cesta de vime com laço e pano xadrez">
-  <div>
     <h2>Você já pensou em alguém, não pensou?</h2>
     <p>Então comece por essa pessoa. O resto a gente monta junto.</p>
     <a class="botao" href="#montar">Montar meu presente</a>
-  </div>
 </section>
 </main>
 

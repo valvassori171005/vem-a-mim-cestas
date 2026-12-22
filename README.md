@@ -5,7 +5,7 @@ Página de cestas de presente da Vem a Mim (Criciúma, SC). HTML, CSS e JavaScri
 ## O que editar
 
 - **WhatsApp:** preencha `whatsapp` em `config.js`. Vazio, o pedido segue pelo direct do Instagram.
-- **Aviso do topo** (Natal, Dia das Mães etc.): `aviso` em `config.js`, com data para sumir.
+- **Aviso do topo** (Natal, Dia das Mães etc.): `aviso` em `config.js`, com data para sumir. Com `motivo: "Natal"`, a cesta e as opções de Natal também somem nessa data.
 - **Textos:** `index.html`.
 - **Opções do pedido** (para quem, motivo, cesta de referência): listas no início de `script.js`.
 - **Fotos e vídeos:** pastas `img/` e `video/`. Cada vídeo tem uma capa `img/<nome>-capa.webp`.

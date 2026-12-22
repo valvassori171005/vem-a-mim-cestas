@@ -21,13 +21,24 @@
   const form = $("pedido");
   const escolhido = nome => form.querySelector(`[name=${nome}]:checked`)?.value;
 
+  const dataEscrita = () => {
+    if (!$("data").value) return "";
+    return new Date(`${$("data").value}T12:00:00`).toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit" });
+  };
+  const valorEscrito = () => {
+    const v = $("valor").value.trim();
+    return /^[\d.,]+$/.test(v) ? `até R$ ${v}` : v;
+  };
+  const agora = new Date();
+  $("data").min = new Date(agora - agora.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
   const montarMensagem = () => {
     const linhas = [
       ["Para", escolhido("quem")],
       ["Motivo", escolhido("motivo")],
       ["Cesta de referência", escolhido("modelo")],
-      ["Data", $("data").value.trim()],
-      ["Valor", $("valor").value.trim()],
+      ["Data", dataEscrita()],
+      ["Valor", valorEscrito()],
       ["Sobre a pessoa", $("gosto").value.trim()]
     ].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
     return ["Oi, Vem a Mim! Quero montar uma cesta de presente.", ...linhas].join("\n");
@@ -67,7 +78,16 @@
   const marcar = (nome, valor) => {
     const campo = [...form.querySelectorAll(`[name=${nome}]`)].find(c => c.value === valor);
     if (campo) campo.checked = true;
+    if (campo && nome === "modelo") $("mais").open = true;
   };
+  // Tocar de novo na opção marcada desmarca.
+  let antes = null;
+  form.addEventListener("pointerdown", e => { antes = e.target.closest("label")?.querySelector("input[type=radio]:checked") || null; });
+  form.addEventListener("click", e => {
+    if (e.target.type !== "radio") return;
+    if (e.target === antes) { e.target.checked = false; atualizar(); }
+    antes = null;
+  });
   document.querySelectorAll("[data-modelo]").forEach(link => link.addEventListener("click", () => {
     marcar("modelo", modelo.find(m => m[2] === link.dataset.modelo)?.[1]);
     if (link.dataset.quem) marcar("quem", link.dataset.quem);
@@ -83,19 +103,31 @@
     faixa.hidden = false;
   }
 
-  // Os vídeos tocam sem som só enquanto aparecem na tela, e o botão pausa.
-  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Passada a data do aviso, a cesta e o motivo de Natal saem da página.
+  if (topo?.motivo === "Natal" && new Date() >= new Date(`${topo.some}T00:00:00`)) {
+    document.querySelector("[data-natal]").hidden = true;
+    document.querySelector(".modelos").classList.add("tres");
+    form.querySelectorAll('[value="Natal"],[value="Natal com caneca"]').forEach(c => { c.parentElement.hidden = true; });
+  }
+
+  // Menu do celular
+  const botaoMenu = document.querySelector(".menu"), secoes = $("secoes");
+  const abrirMenu = sim => { secoes.classList.toggle("aberto", sim); botaoMenu.setAttribute("aria-expanded", sim); botaoMenu.textContent = sim ? "Fechar" : "Menu"; };
+  botaoMenu.addEventListener("click", () => abrirMenu(!secoes.classList.contains("aberto")));
+  secoes.addEventListener("click", e => { if (e.target.closest("a")) abrirMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && secoes.classList.contains("aberto")) { abrirMenu(false); botaoMenu.focus(); } });
+
+  // Os vídeos só tocam quando a pessoa pede, e param ao sair da tela.
   const visiveis = new IntersectionObserver(itens => itens.forEach(({ target: v, isIntersecting }) => {
     if (!isIntersecting) v.pause();
-    else if (!calmo && !v.dataset.pausado) v.play().catch(() => {});
   }), { threshold: .5 });
   document.querySelectorAll(".video").forEach(caixa => {
     const v = caixa.querySelector("video"), b = caixa.querySelector("button");
     v.addEventListener("play", () => { b.textContent = "Pausar"; });
     v.addEventListener("pause", () => { b.textContent = "Ver vídeo"; });
     b.addEventListener("click", () => {
-      if (v.paused) { delete v.dataset.pausado; v.play().catch(() => {}); }
-      else { v.dataset.pausado = "1"; v.pause(); }
+      if (v.paused) v.play().catch(() => {});
+      else v.pause();
     });
     visiveis.observe(v);
   });
