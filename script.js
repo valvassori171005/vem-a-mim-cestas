@@ -6,7 +6,9 @@
 
   // [rótulo do botão, como aparece na mensagem]
   const quem = [["Mãe", "minha mãe"], ["Pai", "meu pai"], ["Meu amor", "meu amor"], ["Amiga ou amigo", "uma amizade"], ["Alguém da família", "alguém da família"], ["Cliente ou equipe", "cliente ou equipe"], ["Outra pessoa", "outra pessoa"]];
-  const motivo = [["Aniversário", "aniversário"], ["Agradecimento", "agradecimento"], ["Nascimento", "nascimento"], ["Data comemorativa", "data comemorativa"], ["Pedido de desculpas", "pedido de desculpas"], ["Só por carinho", "só por carinho"]];
+  const motivo = [["Aniversário", "aniversário"], ["Natal", "Natal"], ["Agradecimento", "agradecimento"], ["Nascimento", "nascimento"], ["Data comemorativa", "data comemorativa"], ["Pedido de desculpas", "pedido de desculpas"], ["Só por carinho", "só por carinho"]];
+
+  const modelo = [["Flor e morango", "Flor e morango", "rosa"], ["Natal com caneca", "Natal com caneca", "natal"], ["Fim de expediente", "Fim de expediente", "happy"], ["Para clientes", "Para clientes", "clientes"], ["Quero algo diferente", "quero algo diferente"]];
 
   const desenhar = (nome, itens) => {
     $(nome).innerHTML = itens.map(([rotulo, valor], i) =>
@@ -14,6 +16,7 @@
   };
   desenhar("quem", quem);
   desenhar("motivo", motivo);
+  desenhar("modelo", modelo);
 
   const form = $("pedido");
   const escolhido = nome => form.querySelector(`[name=${nome}]:checked`)?.value;
@@ -22,6 +25,7 @@
     const linhas = [
       ["Para", escolhido("quem")],
       ["Motivo", escolhido("motivo")],
+      ["Cesta de referência", escolhido("modelo")],
       ["Data", $("data").value.trim()],
       ["Valor", $("valor").value.trim()],
       ["Sobre a pessoa", $("gosto").value.trim()]
@@ -57,6 +61,34 @@
     if (!navigator.clipboard) return falhou();
     navigator.clipboard.writeText(montarMensagem())
       .then(() => { $("aviso").textContent = "Mensagem copiada. Agora é só colar no direct e enviar."; }, falhou);
+  });
+
+  // "Quero uma parecida" já deixa a cesta marcada no pedido.
+  const marcar = (nome, valor) => {
+    const campo = [...form.querySelectorAll(`[name=${nome}]`)].find(c => c.value === valor);
+    if (campo) campo.checked = true;
+  };
+  document.querySelectorAll("[data-modelo]").forEach(link => link.addEventListener("click", () => {
+    marcar("modelo", modelo.find(m => m[2] === link.dataset.modelo)?.[1]);
+    if (link.dataset.quem) marcar("quem", link.dataset.quem);
+    atualizar();
+  }));
+
+  // Os vídeos tocam sem som só enquanto aparecem na tela, e o botão pausa.
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const visiveis = new IntersectionObserver(itens => itens.forEach(({ target: v, isIntersecting }) => {
+    if (!isIntersecting) v.pause();
+    else if (!calmo && !v.dataset.pausado) v.play().catch(() => {});
+  }), { threshold: .5 });
+  document.querySelectorAll(".video").forEach(caixa => {
+    const v = caixa.querySelector("video"), b = caixa.querySelector("button");
+    v.addEventListener("play", () => { b.textContent = "Pausar"; });
+    v.addEventListener("pause", () => { b.textContent = "Ver vídeo"; });
+    b.addEventListener("click", () => {
+      if (v.paused) { delete v.dataset.pausado; v.play().catch(() => {}); }
+      else { v.dataset.pausado = "1"; v.pause(); }
+    });
+    visiveis.observe(v);
   });
 
   form.addEventListener("input", atualizar);

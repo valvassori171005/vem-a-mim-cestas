@@ -6,7 +6,8 @@ Página de cestas de presente da Vem a Mim (Criciúma, SC). HTML, CSS e JavaScri
 
 - **WhatsApp:** preencha `whatsapp` em `config.js`. Vazio, o pedido segue pelo direct do Instagram.
 - **Textos:** `index.html`.
-- **Opções do pedido** (para quem, motivo): listas no início de `script.js`.
+- **Opções do pedido** (para quem, motivo, cesta de referência): listas no início de `script.js`.
+- **Fotos e vídeos:** pastas `img/` e `video/`. Cada vídeo tem uma capa `img/<nome>-capa.webp`.
 - **Cores e tipografia:** variáveis no topo de `style.css`, conforme o manual da marca.
 - **Endereço:** o site é publicado pelo GitHub Pages em https://valvassori171005.github.io/vem-a-mim-cestas/ a cada envio para a `main`. Se mudar de domínio, atualize `og:image`, `og:url` e `canonical` em `index.html`.
 
