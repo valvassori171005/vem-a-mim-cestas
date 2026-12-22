@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vem a Mim | Cestas de presente em Criciúma</title>
+<meta name="description" content="Cestas de presente montadas à mão em Criciúma e região. Conte para quem é e a ocasião, e a Vem a Mim cuida do resto, do pão ao laço.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FBF6DC">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Vem a Mim: presente com afeto">
+<meta property="og:description" content="Cestas de presente montadas à mão em Criciúma e região.">
+<meta property="og:image" content="img/compartilhar.jpg">
+<link rel="icon" href="img/icone.png">
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header>
+  <a href="#topo" class="marca"><img src="img/marca.svg" alt="Vem a Mim, presente com afeto" width="1927" height="490"></a>
+  <nav aria-label="Seções da página">
+    <a href="#cesta">A cesta</a>
+    <a href="#embalagem">A embalagem</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="botao menor" href="#montar">Montar presente</a>
+</header>
+
+<main id="conteudo">
+<section class="abertura" id="topo">
+  <div class="texto">
+    <h1>Tem abraço que chega em forma de cesta.</h1>
+    <p>Cestas de presente montadas à mão em Criciúma. Você conta para quem é, a gente cuida do resto, do pão ao laço.</p>
+    <a class="botao" href="#montar">Montar meu presente</a>
+    <p class="nota">Leva um minuto e não tem compromisso.</p>
+  </div>
+  <img class="foto" src="img/caixa-presente.webp" width="1152" height="864" fetchpriority="high" alt="Caixa de presente em papel kraft com laço de cetim verde-oliva e selo da Vem a Mim, sobre tecido xadrez">
+</section>
+
+<section class="cesta" id="cesta">
+  <div class="intro">
+    <h2>Nada aqui entra só para encher a cesta.</h2>
+    <p>Pão, geleia, fruta: coisa boa de mesa, daquelas que fazem a pessoa sentar e aproveitar. Esse é o ponto de partida. A combinação final nasce do que você conta sobre quem vai receber.</p>
+  </div>
+  <ul class="carimbos">
+    <li><img src="img/pao.svg" alt="" loading="lazy"><h3>O pão</h3><p>Artesanal, para partir com a mão e dividir.</p></li>
+    <li><img src="img/geleia.svg" alt="" loading="lazy"><h3>A geleia</h3><p>O doce que ainda rende uns bons cafés.</p></li>
+    <li><img src="img/maca.svg" alt="" loading="lazy"><h3>A fruta</h3><p>Cor e frescor no meio da mesa.</p></li>
+    <li><img src="img/oliva.svg" alt="" loading="lazy"><h3>O ramo</h3><p>Um verde que deixa tudo com cara de casa.</p></li>
+    <li><img src="img/laco.svg" alt="" loading="lazy"><h3>O laço</h3><p>Dado à mão, por último. É ele que diz “é para você”.</p></li>
+  </ul>
+</section>
+
+<section class="embalagem" id="embalagem">
+  <img class="foto" src="img/papelaria.webp" width="1248" height="832" loading="lazy" alt="Cartões em papel creme, envelopes kraft e carimbo de madeira com o desenho de uma cesta">
+  <div class="texto">
+    <h2>Dá gosto de abrir. E um pouco de dó também.</h2>
+    <p>O presente começa antes de alguém ver o que tem dentro. Por isso a embalagem recebe o mesmo cuidado que a cesta.</p>
+    <dl>
+      <div><dt>Kraft natural</dt><dd>Papel de verdade, com textura, sem brilho nem exagero.</dd></div>
+      <div><dt>Fita de cetim oliva</dt><dd>Larga e macia, do tipo que a pessoa guarda na gaveta.</dd></div>
+      <div><dt>Selo da cesta</dt><dd>Fecha o pacote e mostra que alguém preparou aquilo.</dd></div>
+      <div><dt>Cartão em papel creme</dt><dd>Para o presente chegar com nome e com motivo.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="montar" id="montar">
+  <form id="pedido" class="etiqueta">
+    <h2>Para quem é o presente?</h2>
+    <p>Responda o que souber. Nenhum campo é obrigatório.</p>
+
+    <fieldset>
+      <legend>Vai para</legend>
+      <div class="opcoes" id="quem"></div>
+    </fieldset>
+    <fieldset>
+      <legend>O motivo</legend>
+      <div class="opcoes" id="motivo"></div>
+    </fieldset>
+    <div class="dupla">
+      <label for="data">Para quando
+        <input id="data" type="text" autocomplete="off" maxlength="60" placeholder="Ex.: sábado, dia 10">
+      </label>
+      <label for="valor">Quanto quer investir
+        <input id="valor" type="text" autocomplete="off" maxlength="60" placeholder="Ex.: até R$ 200">
+      </label>
+    </div>
+    <label for="gosto">Conte um pouco sobre a pessoa
+      <textarea id="gosto" rows="2" maxlength="300" placeholder="Ex.: adora café da tarde e não come nada com nozes"></textarea>
+    </label>
+  </form>
+
+  <aside class="bilhete" aria-labelledby="bilhete-titulo">
+    <h3 id="bilhete-titulo">Sua mensagem fica assim</h3>
+    <p id="mensagem"></p>
+    <a class="botao" id="enviar" href="https://ig.me/m/vemamimpresentes" target="_blank" rel="noopener">Copiar e abrir o Instagram</a>
+    <p class="nota" id="aviso" role="status">A mensagem é copiada. No direct, é só colar e enviar.</p>
+  </aside>
+</section>
+
+<section class="depois">
+  <h2>Depois da mensagem, a gente assume.</h2>
+  <ol>
+    <li><h3>A gente conversa</h3><p>Você recebe uma sugestão de cesta para a pessoa, a ocasião e o valor que contou.</p></li>
+    <li><h3>Você aprova</h3><p>Troca o que quiser. A montagem só começa quando estiver do seu jeito.</p></li>
+    <li><h3>A cesta fica pronta</h3><p>Montada à mão, embalada e com laço, para a data combinada.</p></li>
+  </ol>
+</section>
+
+<section class="duvidas" id="duvidas">
+  <h2>Antes de pedir</h2>
+  <div>
+    <details open><summary>Quanto custa uma cesta?</summary><p>Depende do que vai dentro. Diga quanto quer investir e a sugestão já vem pensada para esse valor. Você vê o preço final antes de confirmar.</p></details>
+    <details><summary>Quais cidades vocês atendem?</summary><p>Criciúma e região. Mande o endereço na conversa para combinarmos como o presente chega até a pessoa.</p></details>
+    <details><summary>Com quanto tempo preciso pedir?</summary><p>Quanto antes, mais opções para montar a cesta. Se a data está em cima, mande mensagem mesmo assim e a gente confirma se dá tempo.</p></details>
+    <details><summary>E se a pessoa tiver alergia ou restrição?</summary><p>Avise logo na primeira mensagem. Assim a gente conversa sobre cada item antes de montar.</p></details>
+    <details><summary>Dá para presentear clientes ou uma equipe?</summary><p>Dá. Conte quantas pessoas são, a data e o valor por presente, e a proposta vem a partir disso.</p></details>
+  </div>
+</section>
+
+<section class="fecho">
+  <img src="img/cesta.webp" width="525" height="380" loading="lazy" alt="Ilustração da cesta de vime da Vem a Mim, com pão, geleia, maçã, pano xadrez e laço">
+  <div>
+    <h2>Você já pensou em alguém, não pensou?</h2>
+    <p>Então comece por essa pessoa. O resto a gente monta junto.</p>
+    <a class="botao" href="#montar">Montar meu presente</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/marca-creme.svg" alt="Vem a Mim, presente com afeto" width="1927" height="490" loading="lazy">
+  <p>Cestas de presente em Criciúma e região, SC</p>
+  <a id="insta" href="https://www.instagram.com/vemamimpresentes/" target="_blank" rel="noopener">@vemamimpresentes</a>
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
