@@ -38,25 +38,17 @@ nav{display:flex;gap:28px;margin-left:auto}
 nav a{text-decoration:none;padding:10px 0}
 nav a:hover{text-decoration:underline}
 
-/* Abertura: balcão de mercearia, com toldo, cesta em cena e toalha xadrez */
-.abertura{--toalha:clamp(84px,9vw,132px);position:relative;isolation:isolate;overflow:hidden;background:var(--oliva);color:var(--creme);
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);column-gap:clamp(16px,2.4vw,40px);padding:clamp(68px,10svh,96px) var(--lado) 0}
-.abertura::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:46px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 46'%3E%3Cpath d='M0 0h48v22a24 24 0 0 1-48 0z' fill='%239C2F22'/%3E%3Cpath d='M48 0h48v22a24 24 0 0 1-48 0z' fill='%23FBF6DC'/%3E%3C/svg%3E") 50% 0/96px 46px repeat-x;filter:drop-shadow(0 5px 0 rgb(0 0 0/.18))}
-.abertura::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:var(--toalha);background-color:var(--creme);background-image:var(--vichy);background-size:44px 44px;box-shadow:inset 0 5px 0 var(--creme)}
-.abertura h1{grid-column:1/-1;text-align:center;font-size:clamp(2.7rem,min(7.2vw,11svh),6.9rem);line-height:.98;max-width:15.5em;margin-inline:auto}
-.chamada{grid-column:1;grid-row:2;align-self:start;padding-top:clamp(32px,4vw,60px);display:grid;gap:18px;justify-items:start}
+/* Abertura: texto de um lado, cesta do outro. O toldo é o único enfeite. */
+.abertura{position:relative;background:var(--oliva);color:var(--creme);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:32px clamp(28px,4vw,64px);align-items:center;
+  min-height:min(700px,calc(100svh - 124px));padding:clamp(76px,10svh,104px) var(--lado) clamp(48px,7svh,72px)}
+.abertura::before{content:"";position:absolute;inset:0 0 auto;height:32px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 32'%3E%3Cpath d='M0 0h40v12a20 20 0 0 1-40 0z' fill='%239C2F22'/%3E%3Cpath d='M40 0h40v12a20 20 0 0 1-40 0z' fill='%23FBF6DC'/%3E%3C/svg%3E") 50% 0/80px 32px repeat-x}
+.abertura h1{font-size:clamp(2.7rem,min(5.5vw,10svh),5rem);line-height:1.02}
+.chamada{display:grid;gap:clamp(20px,2.2vw,30px);justify-items:start}
+.chamada p{font-size:1.1875rem;max-width:30em}
 .chamada .botao{background:var(--pao);color:var(--cafe)}
 .chamada .botao:hover{background:var(--creme)}
-.chamada p:not(.nota){font-size:1.125rem}
-.cena{grid-column:2;grid-row:2;position:relative;padding-bottom:calc(var(--toalha)*.36);margin-top:clamp(-22px,-1.2vw,0px)}
-.produto{position:relative;width:min(100%,720px,max(420px,66svh));margin-inline:auto;filter:drop-shadow(0 16px 9px rgb(40 25 15/.34))}
-.ramo{position:absolute;z-index:-1;width:30%;left:1%;top:4%;transform:rotate(-62deg);opacity:.85}
-.ramo.outro{left:auto;right:-5%;top:30%;transform:rotate(28deg)}
-.selo{grid-column:3;grid-row:2;align-self:start;justify-self:center;width:min(100%,190px);margin-top:clamp(36px,5vw,76px);transform:rotate(-9deg)}
-.selo circle{fill:var(--creme)}
-.selo .fio{fill:none;stroke:var(--cafe);stroke-width:1.6}
-.selo text{font:700 16.5px "DM Sans",sans-serif;fill:var(--cafe)}
+.produto{width:100%;max-width:720px;justify-self:end;filter:drop-shadow(0 18px 14px rgb(30 34 14/.38))}
 
 .foto{width:100%;height:100%;object-fit:cover}
 
@@ -126,15 +118,8 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:14px;backgroun
 footer img{width:190px}
 footer a{padding:10px 0;font-weight:700}
 
-@media(max-width:1120px){
-  .abertura{grid-template-columns:minmax(0,1fr)}
-  .chamada,.cena{grid-column:1;grid-row:auto}
-  .chamada{justify-items:center;text-align:center;justify-self:center;max-width:36rem;padding-top:22px}
-  .cena{margin-top:20px;width:min(100%,600px);justify-self:center}
-  .produto{width:100%}
-  .selo{position:absolute;right:var(--lado);bottom:22px;width:150px;margin:0}
-}
 @media(max-width:900px){
+  .abertura{min-height:0}
   nav{display:none}
   header{justify-content:space-between;gap:16px}
   .marca img{width:128px}
@@ -148,11 +133,8 @@ footer a{padding:10px 0;font-weight:700}
 }
 @media(max-width:720px){
   .fecho,.depois ol{grid-template-columns:minmax(0,1fr)}
-  .abertura{padding-top:76px}
-  .abertura h1{text-align:left;margin:0}
-  .chamada{justify-items:start;justify-self:start;text-align:left}
-  .cena{width:calc(100% + 16px);margin-inline:-8px}
-  .selo{right:12px;bottom:14px;width:92px}
+  .abertura{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:64px;padding-bottom:44px}
+  .produto{max-width:520px;justify-self:center}
   .depois ol{gap:28px}
   .fecho img{max-width:320px}
 }
