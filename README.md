@@ -10,6 +10,6 @@ Página de cestas de presente da Vem a Mim (Criciúma, SC). HTML, CSS e JavaScri
 - **Opções do pedido** (para quem, motivo, cesta de referência): listas no início de `script.js`.
 - **Fotos e vídeos:** pastas `img/` e `video/`. Cada vídeo tem uma capa `img/<nome>-capa.webp`.
 - **Cores e tipografia:** variáveis no topo de `style.css`, conforme o manual da marca.
-- **Endereço:** https://vemamimcestas.com.br, hospedado na Cloudflare. O GitHub Pages publica uma cópia a cada envio para a `main`; confira se o app da Cloudflare também está ligado a este repositório. Se mudar de domínio, atualize `og:image`, `og:url` e `canonical` em `index.html`.
+- **Endereço:** https://vemamimcestas.com.br, publicado pela Cloudflare (app `vem-a-mim-cestas`, configurado em `wrangler.jsonc`) a partir da `main`. O GitHub Pages mantém uma cópia. Se mudar de domínio, atualize `og:image`, `og:url` e `canonical` em `index.html`.
 
 As fontes Caprasimo e DM Sans são distribuídas sob a SIL Open Font License.
